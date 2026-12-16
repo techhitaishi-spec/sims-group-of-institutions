@@ -1,0 +1,52 @@
+.owl-next,
+.owl-next:hover,
+.owl-prev,
+.owl-prev:hover,
+.topvd .owl-next,
+.topvd .owl-prev {
+  opacity: 1;
+}
+.owl-nav {
+  position: absolute;
+  width: 100%;
+}
+.owl-prev {
+  float: left;
+  background: url(../../../images/prev3.png) 0 0/100%;
+}
+.owl-next {
+  float: right;
+  background: url(../../../images/next3.png) 0 0/100%;
+}
+.topvd .owl-nav {
+  top: 40%;
+}
+.owl-nav [class*="owl-"] {
+  color: #fff;
+  font-size: 14px;
+  display: inline-block;
+  cursor: pointer;
+  width: 6rem;
+  background-repeat: no-repeat;
+  height: 5rem;
+  /* box-shadow: var(--box-shadow1); */
+}
+.owl-nav [class*="owl-"]:hover {
+  color: #fff;
+  text-decoration: none;
+}
+.owl-nav .disabled {
+  opacity: 0.2;
+  cursor: default;
+}
+.owl-nav.disabled + .owl-dots {
+  margin-top: 10px;
+}
+.owl-dots {
+  text-align: center;
+  -webkit-tap-highlight-color: transparent;
+}
+.owl-dots .owl-dot {
+  display: inline-block;
+  zoom: 1;
+}
