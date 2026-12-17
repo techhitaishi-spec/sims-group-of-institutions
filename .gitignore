@@ -1,6 +1,16 @@
+# Dependencies & build outputs
+node_modules/
+build/
+dist/
+coverage/
+
+# Environment & secrets
 .env
 .env.*
 !.env.example
+
+# Logs & OS files
 error_log
 **/error_log
 *.log
+.DS_Store

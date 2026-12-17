@@ -1,0 +1,6 @@
+{
+  "name": "SIMS University of Allied Health Sciences",
+  "description": "Official institutional website for SIMS University of Allied Health Sciences, Guntur — Pharmacy, Nursing, Physiotherapy, Allied Health Sciences & Healthcare Management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

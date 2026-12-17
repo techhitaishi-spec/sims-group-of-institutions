@@ -1,0 +1,263 @@
+@import "tailwindcss";
+
+@theme {
+  /* Strict 4-Color Institutional Brand System */
+  --color-forest-950: #082415;
+  --color-forest-900: #0C321E;
+  --color-forest-800: #0F3D24;
+  --color-forest-700: #165231;
+  --color-forest-600: #1E6A41;
+
+  --color-gold-300: #E8D29B;
+  --color-gold-400: #DEC078;
+  --color-gold-500: #D2AC58;
+  --color-gold-600: #B9913B;
+  --color-gold-700: #967227;
+
+  --color-ivory-50: #FCF9F2;
+  --color-ivory-100: #F6F1E5;
+  --color-ivory-200: #ECE4D2;
+  --color-ivory-300: #DED3BC;
+
+  --color-espresso-950: #24140C;
+  --color-espresso-900: #331D12;
+  --color-espresso-800: #45281A;
+  --color-espresso-700: #5B3725;
+
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #FAF8F3;
+    color: #14251C;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+}
+
+/* Editorial architectural flourishes & subtle gold line separators */
+.gold-rule {
+  background: linear-gradient(90deg, transparent, #D2AC58, transparent);
+  height: 1px;
+}
+
+.gold-rule-left {
+  background: linear-gradient(90deg, #D2AC58, rgba(210, 172, 88, 0.15));
+  height: 1.5px;
+}
+
+.hero-forest-mesh {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(210, 172, 88, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 82% 82%, rgba(22, 82, 49, 0.45) 0%, transparent 50%),
+    linear-gradient(135deg, #092918 0%, #0F3D24 52%, #134A2C 100%);
+}
+
+.espresso-panel-mesh {
+  background:
+    radial-gradient(circle at 90% 15%, rgba(210, 172, 88, 0.16) 0%, transparent 45%),
+    linear-gradient(135deg, #2B180F 0%, #3E2316 55%, #4A2C1D 100%);
+}
+
+.ivory-subtle-grain {
+  background:
+    radial-gradient(circle at 88% 12%, rgba(210, 172, 88, 0.08) 0%, transparent 40%),
+    linear-gradient(180deg, #FAF6EC 0%, #F4EEE0 100%);
+}
+
+/* Refined architectural vertical fluted lines smoothly transitioning from deep forest green to brushed champagne gold */
+.footer-vertical-green-gold {
+  background-color: #061D11;
+  background-image:
+    radial-gradient(circle at 88% 18%, rgba(232, 202, 128, 0.22) 0%, transparent 48%),
+    linear-gradient(
+      90deg,
+      #061C10 0%,
+      #092817 22%,
+      #0D3720 46%,
+      #144528 66%,
+      #274D2A 80%,
+      #595F31 91%,
+      #8E7A3B 100%
+    );
+}
+
+.footer-vertical-ribs {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(244, 225, 172, 0.14) 0px,
+    rgba(244, 225, 172, 0.14) 1px,
+    transparent 1px,
+    transparent 16px,
+    rgba(4, 18, 10, 0.22) 16px,
+    rgba(4, 18, 10, 0.22) 18px,
+    transparent 18px,
+    transparent 34px
+  );
+}
+
+@keyframes sims-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.sims-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: sims-marquee 26s linear infinite;
+}
+
+.sims-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.hero-vertical-sheen {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(210, 172, 88, 0.075) 0px,
+    rgba(210, 172, 88, 0.075) 1px,
+    transparent 1px,
+    transparent 44px
+  );
+}
+
+/* Rich forest green blending into dark espresso & warm burnished brown leather tones */
+.admissions-forest-espresso {
+  background:
+    radial-gradient(circle at 82% 20%, rgba(138, 86, 48, 0.36) 0%, transparent 48%),
+    radial-gradient(circle at 18% 85%, rgba(210, 172, 88, 0.14) 0%, transparent 45%),
+    linear-gradient(125deg, #0B2E1B 0%, #103A23 36%, #2C1A10 74%, #3D2315 100%);
+}
+
+.leather-detail-card {
+  background:
+    radial-gradient(circle at 92% 14%, rgba(214, 177, 92, 0.16) 0%, transparent 44%),
+    linear-gradient(135deg, #331C11 0%, #4A2A19 52%, #5C3620 100%);
+}
+
+.leather-scholarship-plaque {
+  background:
+    radial-gradient(circle at 10% 10%, rgba(232, 210, 155, 0.2) 0%, transparent 48%),
+    linear-gradient(145deg, #5A3520 0%, #422515 55%, #2B170D 100%);
+}
+
+/* Contact Us — Warm Burnished Espresso & Amber-Gold Backdrop with Deep Forest Green Glass Cards */
+.contact-emerald-espresso {
+  background:
+    radial-gradient(circle at 18% 20%, rgba(196, 144, 64, 0.24) 0%, transparent 45%),
+    radial-gradient(circle at 52% 16%, rgba(235, 205, 132, 0.18) 0%, transparent 40%),
+    radial-gradient(circle at 86% 80%, rgba(122, 68, 34, 0.38) 0%, transparent 48%),
+    linear-gradient(125deg, #27140B 0%, #3C2113 38%, #4F2C18 72%, #331B0E 100%);
+}
+
+.contact-info-card {
+  background: linear-gradient(
+    135deg,
+    rgba(11, 52, 31, 0.88) 0%,
+    rgba(16, 68, 40, 0.82) 100%
+  );
+  box-shadow: inset 0 1px 0 rgba(240, 220, 158, 0.22), 0 12px 26px rgba(18, 9, 4, 0.34);
+}
+
+.contact-enquiry-glass {
+  background:
+    radial-gradient(circle at 14% 10%, rgba(232, 202, 128, 0.16) 0%, transparent 45%),
+    radial-gradient(circle at 88% 90%, rgba(26, 102, 60, 0.38) 0%, transparent 48%),
+    linear-gradient(160deg, rgba(11, 50, 29, 0.94) 0%, rgba(14, 62, 36, 0.92) 55%, rgba(8, 37, 21, 0.96) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(244, 225, 172, 0.32),
+    0 24px 58px rgba(16, 8, 3, 0.55);
+}
+
+.contact-map-gold-frame {
+  box-shadow:
+    0 0 36px rgba(232, 202, 128, 0.28),
+    0 22px 54px rgba(5, 18, 11, 0.58),
+    inset 0 0 0 1px rgba(255, 244, 210, 0.55);
+}
+
+/* Visionaries Behind SIMS — Architectural Burnished Espresso & Metallic Gold Stage */
+.visionaries-stage {
+  background:
+    radial-gradient(circle at 76% 14%, rgba(232, 198, 120, 0.22) 0%, transparent 42%),
+    radial-gradient(circle at 18% 42%, rgba(92, 54, 26, 0.28) 0%, transparent 52%),
+    linear-gradient(128deg, #1E1109 0%, #2C180D 36%, #3D2212 64%, #1A0E07 100%);
+  box-shadow:
+    0 32px 72px rgba(9, 4, 2, 0.58),
+    inset 0 1px 0 rgba(244, 225, 172, 0.28);
+}
+
+.visionaries-gold-ribbon {
+  background: linear-gradient(
+    118deg,
+    rgba(245, 224, 166, 0.96) 0%,
+    rgba(218, 177, 94, 0.92) 38%,
+    rgba(164, 120, 44, 0.9) 70%,
+    rgba(243, 221, 164, 0.96) 100%
+  );
+  clip-path: polygon(22% 0%, 100% 0%, 100% 100%, 0% 100%);
+}
+
+.visionaries-panel-left {
+  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+}
+
+.visionaries-panel-right {
+  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+}
+
+@media (min-width: 768px) {
+  .visionaries-panel-left {
+    clip-path: polygon(18% 0%, 100% 0%, 82% 100%, 0% 100%);
+  }
+
+  .visionaries-panel-right {
+    clip-path: polygon(18% 0%, 100% 0%, 100% 100%, 0% 100%);
+  }
+}
+
+.visionaries-plaque {
+  background: linear-gradient(
+    180deg,
+    rgba(46, 26, 14, 0.96) 0%,
+    rgba(28, 16, 8, 0.98) 100%
+  );
+  box-shadow:
+    0 18px 38px rgba(7, 3, 1, 0.65),
+    inset 0 1px 0 rgba(248, 229, 176, 0.45);
+}
+
+/* Custom thin scrollbars inside modals & chatbot */
+.sims-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.sims-scroll::-webkit-scrollbar-track {
+  background: rgba(15, 61, 36, 0.05);
+}
+.sims-scroll::-webkit-scrollbar-thumb {
+  background: rgba(185, 145, 59, 0.45);
+  border-radius: 9999px;
+}
+.sims-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(185, 145, 59, 0.7);
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
