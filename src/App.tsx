@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { Navbar, type ModalKind } from "./components/Navbar";
 import { HeroSection } from "./components/HeroSection";
 import { UniversityIntro } from "./components/UniversityIntro";
@@ -11,10 +11,62 @@ import { TestimonialsNewsFaq } from "./components/TestimonialsNewsFaq";
 import { ContactAndFooter } from "./components/ContactAndFooter";
 import { UniversityModals } from "./components/UniversityModals";
 import { SimsChatbot } from "./components/SimsChatbot";
+import { AboutUsPage } from "./pages/AboutUsPage";
+import { VisionMissionPage } from "./pages/VisionMissionPage";
+import { FoundersMessagePage } from "./pages/FoundersMessagePage";
+import { ApprovalsAffiliationsPage } from "./pages/ApprovalsAffiliationsPage";
+import { PhotoGalleryPage } from "./pages/PhotoGalleryPage";
+import { VideoGalleryPage } from "./pages/VideoGalleryPage";
+import { NewsPage } from "./pages/NewsPage";
+import { NewsDetailsPage } from "./pages/NewsDetailsPage";
+import { TestimonialsPage } from "./pages/TestimonialsPage";
+import { FaqsPage } from "./pages/FaqsPage";
+import { ResultsPage } from "./pages/ResultsPage";
+import { CareersPage } from "./pages/CareersPage";
+import { ContactUsPage } from "./pages/ContactUsPage";
+
+function normalizePath(pathname: string): string {
+  const cleaned = pathname.replace(/\.php$/i, "").replace(/\/+$/, "");
+  return cleaned === "" || cleaned === "/index" ? "/" : cleaned.toLowerCase();
+}
 
 export default function App() {
   const [activeModal, setActiveModal] = useState<ModalKind | null>(null);
   const [modalContext, setModalContext] = useState<string | undefined>(undefined);
+  const [currentPath, setCurrentPath] = useState<string>(() =>
+    normalizePath(window.location.pathname),
+  );
+
+  useEffect(() => {
+    const onPopState = () => {
+      setCurrentPath(normalizePath(window.location.pathname));
+    };
+    const onHashChange = () => {
+      if (normalizePath(window.location.pathname) !== "/") {
+        const hash = window.location.hash;
+        window.history.pushState({}, "", `/${hash}`);
+        setCurrentPath("/");
+        if (hash) {
+          setTimeout(() => {
+            document.querySelector(hash)?.scrollIntoView({ behavior: "smooth" });
+          }, 80);
+        }
+      }
+    };
+    window.addEventListener("popstate", onPopState);
+    window.addEventListener("hashchange", onHashChange);
+    return () => {
+      window.removeEventListener("popstate", onPopState);
+      window.removeEventListener("hashchange", onHashChange);
+    };
+  }, []);
+
+  const handleNavigate = useCallback((path: string) => {
+    const normalized = normalizePath(path);
+    window.history.pushState({}, "", path);
+    setCurrentPath(normalized);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }, []);
 
   const handleOpenModal = (kind: ModalKind, context?: string) => {
     setModalContext(context);
@@ -26,12 +78,53 @@ export default function App() {
     setModalContext(undefined);
   };
 
-  return (
-    <div className="min-h-screen overflow-x-clip bg-[#FAF8F3] text-[#18291E]">
-      {/* 1. Top Utility Navigation & Premium University Navbar */}
-      <Navbar onOpenModal={handleOpenModal} />
+  const renderPageContent = () => {
+    if (currentPath === "/about-us") {
+      return <AboutUsPage onNavigate={handleNavigate} onOpenModal={handleOpenModal} />;
+    }
+    if (currentPath === "/vision-mission") {
+      return <VisionMissionPage onNavigate={handleNavigate} />;
+    }
+    if (currentPath === "/founders-message") {
+      return <FoundersMessagePage onNavigate={handleNavigate} />;
+    }
+    if (currentPath === "/approvals-affiliations") {
+      return <ApprovalsAffiliationsPage onNavigate={handleNavigate} />;
+    }
+    if (currentPath === "/photo-gallery") {
+      return <PhotoGalleryPage onNavigate={handleNavigate} />;
+    }
+    if (currentPath === "/video-gallery") {
+      return <VideoGalleryPage onNavigate={handleNavigate} />;
+    }
+    if (currentPath === "/news") {
+      return <NewsPage onNavigate={handleNavigate} />;
+    }
+    if (currentPath === "/news-details") {
+      return <NewsDetailsPage onNavigate={handleNavigate} />;
+    }
+    if (currentPath.startsWith("/news/")) {
+      const slug = currentPath.slice("/news/".length);
+      return <NewsDetailsPage slug={slug} onNavigate={handleNavigate} />;
+    }
+    if (currentPath === "/testimonials") {
+      return <TestimonialsPage onNavigate={handleNavigate} />;
+    }
+    if (currentPath === "/faqs") {
+      return <FaqsPage onNavigate={handleNavigate} />;
+    }
+    if (currentPath === "/results") {
+      return <ResultsPage onNavigate={handleNavigate} />;
+    }
+    if (currentPath === "/careers") {
+      return <CareersPage onNavigate={handleNavigate} onOpenModal={handleOpenModal} />;
+    }
+    if (currentPath === "/contactus" || currentPath === "/contact-us") {
+      return <ContactUsPage onNavigate={handleNavigate} />;
+    }
 
-      <main>
+    return (
+      <>
         {/* 2. Hero Section with Translucent Full-Bleed SIMS Entrance, 4s Rotation & Admission Enquiry */}
         <HeroSection onOpenModal={handleOpenModal} />
 
@@ -58,7 +151,16 @@ export default function App() {
 
         {/* 16 & 17. Contact Us (Map + Enquiry Form) & Complete University Footer */}
         <ContactAndFooter onOpenModal={handleOpenModal} />
-      </main>
+      </>
+    );
+  };
+
+  return (
+    <div className="min-h-screen overflow-x-clip bg-[#FAF8F3] text-[#18291E]">
+      {/* 1. Top Utility Navigation & Premium University Navbar */}
+      <Navbar onOpenModal={handleOpenModal} />
+
+      <main>{renderPageContent()}</main>
 
       {/* Chalapathi-Style Persistent Right-Edge Admission Enquiry Tab */}
       <button
